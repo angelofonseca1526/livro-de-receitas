@@ -1,9 +1,10 @@
 # Livro de Receitas
 
-O app mostra o cabeçalho do Livro de Receitas, uma mensagem indicando onde os cartões
-serão exibidos e o rodapé com os créditos. Nesta versão, ainda não é possível buscar
-ou favoritar receitas; o kit traz oito exemplos locais e os créditos das receitas e
-fotos são da [DummyJSON](https://dummyjson.com/docs/recipes).
+O app mostra o cabeçalho do Livro de Receitas, uma mensagem no espaço dos cartões e o
+rodapé com os créditos. O componente `CartaoReceita` já foi criado com a foto e o nome
+de uma pizza, mas ainda não está conectado à tela; busca e favoritos também estão
+pendentes. O kit inclui oito receitas locais de exemplo, com dados e fotos da
+[DummyJSON](https://dummyjson.com/docs/recipes).
 
 ## Como rodar
 
@@ -15,7 +16,7 @@ Para desligar o servidor, aperte `Ctrl + C` no terminal.
 
 ## Tela
 
-> A captura de tela será adicionada quando o app estiver implementado.
+> A captura de tela será adicionada quando o cartão de receita aparecer na página.
 
 ## Feito por
 
