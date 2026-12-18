@@ -4,17 +4,44 @@
 // Etapa 2 (E25): o seu nome no Rodape e a lista das receitas, com map.
 // Etapa 3 (E26): a busca, com o CampoBusca, e as favoritas.
 // Etapa 4 (E27): as receitas da API, com Carregando e MensagemErro.
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Cabecalho from './components/Cabecalho.jsx'
 import CampoBusca from './components/CampoBusca.jsx'
 import ListaVazia from './components/ListaVazia.jsx'
 import Rodape from './components/Rodape.jsx'
 import CartaoReceita from './components/CartaoReceita.jsx'
-import { receitas } from './data/receitas.js'
+import Carregando from './components/Carregando.jsx'
+import MensagemErro from './components/MensagemErro.jsx'
 
 function App() {
+  const [receitas, setReceitas] = useState([])
   const [busca, setBusca] = useState('')
   const [favoritas, setFavoritas] = useState([])
+  const [carregando, setCarregando] = useState(true)
+  const [erro, setErro] = useState(false)
+
+  useEffect(() => {
+    async function carregarReceitas() {
+      try {
+        const resposta = await fetch('https://dummyjson.com/recipes')
+        if (!resposta.ok) {
+          throw new Error(`Falha ao carregar receitas: ${resposta.status}`)
+        }
+
+        const dados = await resposta.json()
+        if (!Array.isArray(dados.recipes)) {
+          throw new Error('A resposta da API não contém uma lista de receitas.')
+        }
+        setReceitas(dados.recipes)
+      } catch {
+        setErro(true)
+      } finally {
+        setCarregando(false)
+      }
+    }
+
+    carregarReceitas()
+  }, [])
 
   function alternarFavorita(id) {
     if (favoritas.includes(id)) {
@@ -29,7 +56,11 @@ function App() {
   )
 
   let conteudo
-  if (visiveis.length === 0) {
+  if (carregando) {
+    conteudo = <Carregando />
+  } else if (erro) {
+    conteudo = <MensagemErro texto="Não foi possível carregar as receitas." />
+  } else if (visiveis.length === 0) {
     conteudo = <ListaVazia busca={busca} />
   } else {
     conteudo = (

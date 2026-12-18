@@ -1,8 +1,8 @@
 # Livro de Receitas
 
-Aplicação web desenvolvida com React e Vite no curso Programador Mobile. Exibe oito
-receitas com nome e imagem, culinária de origem, tempo total de preparo e etiquetas de
-dificuldade.
+Aplicação web desenvolvida com React e Vite no curso Programador Mobile. Ela mostra
+receitas da API DummyJSON em cartões, permite buscar pelo nome, favoritar ou desmarcar
+receitas e acompanhar a quantidade de favoritas no cabeçalho.
 
 ## Como rodar
 
@@ -13,14 +13,18 @@ pressione `Ctrl + C` no terminal.
 
 ## O que eu fiz
 
-Implementei o componente `CartaoReceita` para exibir as informações de cada receita e
-usei o método `map` para apresentar os oito cartões. Cada cartão mostra a imagem, o
-nome, a culinária, o tempo total, a dificuldade, as porções e a nota. O campo de busca
-filtra as receitas pelo nome sem diferenciar letras maiúsculas e minúsculas. Também
-criei e conectei o componente `BotaoFavorito`. O estado `favoritas` do `App` guarda os
-IDs das receitas marcadas; os botões permitem favoritar e desmarcar, e o cabeçalho exibe
-a quantidade atual. A marca permanece ao filtrar e limpar a busca, mas não é salva após
-recarregar a página. Buscas sem resultados exibem uma mensagem.
+O `App` busca as receitas da DummyJSON com `useEffect` e mostra a mensagem
+“Carregando receitas...” enquanto aguarda a resposta. O componente `CartaoReceita`
+apresenta a foto, o nome, a cozinha, o tempo total, as porções, a nota e a dificuldade
+de cada receita. A busca filtra os nomes sem diferenciar maiúsculas de minúsculas.
+
+Também criei e conectei o `BotaoFavorito`: é possível marcar e desmarcar receitas, e o
+cabeçalho mostra o total de favoritas. A marca permanece ao usar a busca e não é apagada
+ao limpar o campo. Quando nenhuma receita corresponde à busca, a tela mostra uma
+mensagem de lista vazia.
+
+Se a conexão falhar ou a API não puder ser acessada, o app mostra
+“Não foi possível carregar as receitas.” em vez de ficar preso na tela de carregamento.
 
 ## Prints
 
@@ -28,9 +32,8 @@ recarregar a página. Buscas sem resultados exibem uma mensagem.
 
 ## Os dados
 
-O arquivo `src/data/receitas.js` contém oito receitas de exemplo no formato da
-[DummyJSON](https://dummyjson.com/docs/recipes). As imagens também são carregadas da
-DummyJSON, portanto precisam de conexão com a internet.
+As receitas e as imagens vêm da [API DummyJSON](https://dummyjson.com/docs/recipes) e
+precisam de conexão com a internet.
 
 ## Autor
 
