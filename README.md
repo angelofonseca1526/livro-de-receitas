@@ -15,12 +15,16 @@ pressione `Ctrl + C` no terminal.
 
 Implementei o componente `CartaoReceita` para exibir as informações de cada receita e
 usei o método `map` para apresentar os oito cartões. Cada cartão mostra a imagem, o
-nome, a culinária, o tempo total, a dificuldade, as porções e a nota. Busca e favoritos
-não foram implementados.
+nome, a culinária, o tempo total, a dificuldade, as porções e a nota. O campo de busca
+filtra as receitas pelo nome sem diferenciar letras maiúsculas e minúsculas. Também
+criei e conectei o componente `BotaoFavorito`. O estado `favoritas` do `App` guarda os
+IDs das receitas marcadas; os botões permitem favoritar e desmarcar, e o cabeçalho exibe
+a quantidade atual. A marca permanece ao filtrar e limpar a busca, mas não é salva após
+recarregar a página. Buscas sem resultados exibem uma mensagem.
 
 ## Prints
 
-A captura de tela da aplicação ainda não foi incluída.
+![Tela do Livro de Receitas](docs/tela.png)
 
 ## Os dados
 
